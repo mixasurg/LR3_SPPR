@@ -23,14 +23,20 @@ st.write(experts_text)
 
 # --- Шаг 1. Матрица критериев ---
 st.header("Шаг 1. Матрица попарных сравнений критериев")
-Ac_df = st.data_editor(pd.DataFrame(A_crit, index=criteria, columns=criteria), width="stretch")
+Ac_df = st.data_editor(
+    pd.DataFrame(A_crit, index=criteria, columns=criteria),
+    use_container_width=True
+)
 
 # --- Шаг 2. Матрицы альтернатив ---
 st.header("Шаг 2. Матрицы попарных сравнений альтернатив")
 Amats_dfs = {}
 for k, v in A_alt.items():
     with st.expander(f"Критерий: {k}"):
-        Amats_dfs[k] = st.data_editor(pd.DataFrame(v, index=alternatives, columns=alternatives), width="stretch")
+        Amats_dfs[k] = st.data_editor(
+            pd.DataFrame(v, index=alternatives, columns=alternatives),
+            use_container_width=True
+        )
 
 # --- Шаг 3. Расчёт ---
 if st.button("Рассчитать решение"):
